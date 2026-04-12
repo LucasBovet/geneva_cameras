@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Geneva Camera Viewer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Desktop ── -->
+<div id="app">
+
+  <!-- Camera List Window -->
+  <div class="win-window" id="sidebar">
+    <div class="win-titlebar">
+      <span class="win-titlebar-icon">📁</span>
+      <span class="win-titlebar-title">Camera Explorer</span>
+      <div class="win-titlebar-btns">
+        <button class="win-btn">_</button>
+        <button class="win-btn">□</button>
+        <button class="win-btn">✕</button>
+      </div>
+    </div>
+    <div id="logo-wrap">
+      <video id="logo-video" src="3d/logo.webm" autoplay loop muted playsinline></video>
+    </div>
+    <div class="win-menubar">
+      <span class="win-menu-item">File</span>
+      <span class="win-menu-item">View</span>
+      <span class="win-menu-item">Help</span>
+    </div>
+    <div class="win-content">
+      <div id="filter-bar">
+        <button class="filter-btn active" data-type="all"     onclick="setFilter('all')">All</button>
+        <button class="filter-btn"        data-type="highway" onclick="setFilter('highway')">Highway</button>
+        <button class="filter-btn"        data-type="city"    onclick="setFilter('city')">City</button>
+      </div>
+      <div id="camera-list-wrap">
+        <div id="camera-list"></div>
+      </div>
+    </div>
+    <div id="status-bar">
+      <span id="status-text">Loading cameras…</span>
+    </div>
+  </div>
+
+  <!-- Map Window -->
+  <div class="win-window" id="map-window">
+    <div class="win-titlebar">
+      <span class="win-titlebar-icon">🗺️</span>
+      <span class="win-titlebar-title">Map View — Canton de Genève</span>
+      <div class="win-titlebar-btns">
+        <button class="win-btn">_</button>
+        <button class="win-btn">□</button>
+        <button class="win-btn">✕</button>
+      </div>
+    </div>
+    <div id="map"></div>
+  </div>
+
+  <!-- Camera Viewer Window -->
+  <div class="win-window" id="viewer-window">
+    <div class="win-titlebar">
+      <span class="win-titlebar-icon">📷</span>
+      <span class="win-titlebar-title" id="viewer-title">No camera selected</span>
+      <div class="win-titlebar-btns">
+        <button class="win-btn" onclick="closeViewer()">✕</button>
+      </div>
+    </div>
+    <div class="win-menubar">
+      <span class="win-menu-item" onclick="refreshFeed()">Refresh</span>
+      <span class="win-menu-item" onclick="captureFrame()">Capture</span>
+    </div>
+    <div class="win-content">
+
+      <!-- Live feed -->
+      <div id="img-wrap">
+        <img id="viewer-img" src="" alt="Select a camera" crossorigin="anonymous"/>
+        <div id="img-loader" class="hidden">Loading…</div>
+        <div id="flash"></div>
+      </div>
+
+      <div id="viewer-meta">
+        <span id="viewer-location"> —</span>
+        <span id="viewer-type">—</span>
+        <span id="viewer-refresh-info"></span>
+      </div>
+
+      <div id="viewer-actions">
+        <button class="action-btn" onclick="refreshFeed()">↻ Refresh</button>
+        <button class="action-btn" onclick="captureFrame()">📷 Capture</button>
+      </div>
+
+      <!-- Snapshot result -->
+      <div id="capture-result" class="hidden">
+        <div id="capture-label">Snapshot</div>
+        <canvas id="capture-canvas"></canvas>
+        <button id="dl-btn" onclick="downloadCapture()">⬇ Save Photo</button>
+      </div>
+
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Taskbar ── -->
+<div id="taskbar">
+  <button id="start-btn">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADqADAAQAAAABAAAADgAAAACs0TEuAAAAdUlEQVQoFWP8z8BQDwAChgCIhiCGMBAAaYEYMQEEOMBDowgAAAAASUVORK5CYII=" style="width:14px;height:14px" alt=""/>
+    Start
+  </button>
+  <div class="taskbar-sep"></div>
+  <button class="taskbar-task active">📷 Geneva Cameras</button>
+  <div id="taskbar-clock">00:00</div>
+</div>
+
+<script src="cameras.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

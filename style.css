@@ -1,0 +1,412 @@
+/* ── Windows 98 reset ─────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+  height: 100%;
+  font-family: 'MS Sans Serif', 'Arial', sans-serif;
+  font-size: 12px;
+  background: #008080; /* classic teal desktop */
+  color: #000;
+  image-rendering: pixelated;
+}
+
+/* ── Win98 bevel helpers ──────────────────────────────────────────── */
+.bevel-out {
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset  1px  1px #fff,
+    inset -2px -2px #808080,
+    inset  2px  2px #dfdfdf;
+}
+.bevel-in {
+  box-shadow:
+    inset -1px -1px #fff,
+    inset  1px  1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset  2px  2px #808080;
+}
+
+/* ── App layout ───────────────────────────────────────────────────── */
+#app {
+  display: flex;
+  height: calc(100vh - 32px); /* leave room for taskbar */
+  gap: 4px;
+  padding: 4px;
+  position: relative;
+}
+
+/* ── Win98 window chrome (shared) ─────────────────────────────────── */
+.win-window {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  box-shadow: 1px 1px 0 #000;
+  display: flex;
+  flex-direction: column;
+}
+
+.win-titlebar {
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.win-titlebar-icon {
+  width: 14px; height: 14px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.win-titlebar-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win-titlebar-btns {
+  display: flex;
+  gap: 2px;
+}
+
+.win-btn {
+  width: 16px; height: 14px;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #000;
+  padding: 0;
+}
+.win-btn:active {
+  border-color: #808080 #fff #fff #808080;
+}
+
+.win-menubar {
+  display: flex;
+  gap: 0;
+  padding: 2px 4px;
+  border-bottom: 1px solid #808080;
+  flex-shrink: 0;
+}
+
+.win-menu-item {
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.win-menu-item:hover {
+  background: #000080;
+  color: #fff;
+}
+
+/* ── Sidebar / camera list window ─────────────────────────────────── */
+#sidebar {
+  width: 230px;
+  min-width: 230px;
+  flex-shrink: 0;
+}
+#sidebar .win-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 4px;
+  gap: 4px;
+}
+
+#status-bar {
+  padding: 2px 6px;
+  border-top: 1px solid #808080;
+  font-size: 11px;
+  color: #000;
+  background: #c0c0c0;
+  flex-shrink: 0;
+}
+
+#filter-bar {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 3px 0;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+.filter-btn:active,
+.filter-btn.active {
+  border-color: #808080 #fff #fff #808080;
+  background: #b0b0b0;
+  padding: 4px 0 2px;
+}
+
+/* Camera list box */
+#camera-list-wrap {
+  flex: 1;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #fff,
+              inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf;
+}
+
+#camera-list {
+  height: 100%;
+  overflow-y: scroll;
+  padding: 1px;
+}
+
+#camera-list::-webkit-scrollbar { width: 16px; }
+#camera-list::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  border-left: 1px solid #808080;
+}
+#camera-list::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+#camera-list::-webkit-scrollbar-button {
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+  height: 16px;
+}
+
+.camera-item {
+  padding: 3px 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.camera-item:hover  { background: #000080; color: #fff; }
+.camera-item.active { background: #000080; color: #fff; }
+
+.camera-item-icon { font-size: 13px; flex-shrink: 0; }
+.camera-item-name { overflow: hidden; text-overflow: ellipsis; flex: 1; }
+
+.camera-item-dist {
+  font-size: 10px;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+/* ── Map window ───────────────────────────────────────────────────── */
+#map-window {
+  flex: 1;
+  min-width: 0;
+}
+
+#map {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Camera viewer window ─────────────────────────────────────────── */
+#viewer-window {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#viewer-window .win-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 4px;
+  overflow-y: auto;
+  background: #c0c0c0;
+}
+
+/* The camera image inside viewer */
+#img-wrap {
+  position: relative;
+  background: #000;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf,
+              inset 2px 2px #0a0a0a, inset -2px -2px #fff;
+}
+
+#viewer-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+#img-loader {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.6);
+  color: #c0c0c0; font-size: 11px;
+}
+#img-loader.hidden { display: none; }
+
+#flash {
+  position: absolute; inset: 0;
+  background: #fff; opacity: 0; pointer-events: none;
+}
+#flash.flashing {
+  animation: flash-anim 0.3s ease-out forwards;
+}
+@keyframes flash-anim {
+  0%   { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* Meta row */
+#viewer-meta {
+  display: flex; flex-direction: column;
+  gap: 2px; font-size: 11px; color: #000;
+  padding: 2px 0;
+}
+
+/* Viewer action buttons */
+#viewer-actions {
+  display: flex; gap: 4px;
+}
+
+.action-btn {
+  flex: 1; padding: 4px 2px;
+  font-family: inherit; font-size: 11px;
+  cursor: pointer; background: #c0c0c0; color: #000;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+.action-btn:active {
+  border-color: #808080 #fff #fff #808080;
+  padding: 5px 2px 3px;
+}
+
+/* Capture result */
+#capture-result {
+  background: #000;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf,
+              inset 2px 2px #0a0a0a, inset -2px -2px #fff;
+}
+#capture-result.hidden { display: none; }
+
+#capture-label {
+  font-size: 10px; color: #c0c0c0;
+  padding: 2px 6px; background: #808080;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+#capture-canvas { width: 100%; display: block; }
+
+#dl-btn {
+  width: 100%; padding: 4px;
+  font-family: inherit; font-size: 11px;
+  cursor: pointer; background: #c0c0c0; color: #000;
+  border: 0; border-top: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+#dl-btn:active { background: #b0b0b0; }
+
+/* ── Logo animation ──────────────────────────────────────────────── */
+#logo-wrap {
+  background: transparent;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+#logo-video {
+  width: 100%;
+  display: block;
+  background: transparent;
+}
+
+/* ── Map markers ─────────────────────────────────────────────────── */
+.cam-marker {
+  width: 22px; height: 22px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; cursor: pointer;
+}
+.cam-marker:hover      { background: #000080; }
+.cam-marker.city-cam   { background: #c0c0c0; }
+.cam-marker.active-cam { background: #000080; border-color: #ffff00 #808080 #808080 #ffff00; }
+
+/* ── Taskbar ─────────────────────────────────────────────────────── */
+#taskbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 32px;
+  background: #c0c0c0;
+  border-top: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 6px;
+  z-index: 9999;
+}
+
+#start-btn {
+  height: 24px;
+  padding: 0 10px 0 4px;
+  font-family: inherit; font-size: 12px; font-weight: bold;
+  cursor: pointer; background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  display: flex; align-items: center; gap: 4px;
+}
+#start-btn:active {
+  border-color: #808080 #fff #fff #808080;
+}
+
+.taskbar-sep {
+  width: 1px; height: 22px;
+  background: #808080;
+  box-shadow: 1px 0 #fff;
+}
+
+.taskbar-task {
+  height: 24px; padding: 0 8px;
+  font-family: inherit; font-size: 11px;
+  cursor: pointer; background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  display: flex; align-items: center; gap: 4px;
+  min-width: 120px;
+}
+.taskbar-task.active {
+  border-color: #808080 #fff #fff #808080;
+  background: #b8b8b8;
+}
+
+#taskbar-clock {
+  margin-left: auto;
+  height: 24px; padding: 0 8px;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #fff;
+  display: flex; align-items: center;
+  font-size: 11px;
+}
